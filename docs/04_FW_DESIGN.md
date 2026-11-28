@@ -101,6 +101,35 @@ RESET -> INIT -> STANDBY -> RUN
 - 이미지 검증: TODO
 - 실패 시 복구 방법: TODO
 
+## Firmware Version
+
+CubeIDE 프로젝트 루트의 `Core/Inc/app_version.h`를 펌웨어 버전 정보의
+기준으로 사용합니다. 다른 include 구조를 사용한다면 실제 공용 include
+디렉터리에 같은 역할의 파일을 둡니다.
+
+```c
+#ifndef APP_VERSION_H
+#define APP_VERSION_H
+
+#define FW_VERSION_MAJOR       0U
+#define FW_VERSION_MINOR       1U
+#define FW_VERSION_PATCH       0U
+
+#define FW_VERSION_STRING      "0.1.0"
+#define FW_RELEASE_DATE        "YYYY-MM-DD"
+#define FW_COMPATIBLE_PCB      "REV.A"
+
+#endif /* APP_VERSION_H */
+```
+
+관리 규칙:
+
+- `FW_VERSION_STRING`은 Major, Minor, Patch 값과 일치시킵니다.
+- 릴리스 시 `app_version.h`와 `CHANGELOG.md`를 함께 갱신합니다.
+- 파일의 마지막 수정일은 주석으로 관리하지 않고 Git 이력으로 확인합니다.
+- `__DATE__`와 `__TIME__`이 필요한 경우 빌드 시각으로만 사용합니다.
+- UART, CAN 또는 진단 화면에서 버전을 제공할 때 이 헤더의 값을 사용합니다.
+
 ## Coding and Generated Code Policy
 
 - STM32CubeMX 생성 파일과 사용자 모듈의 경계를 기록합니다.

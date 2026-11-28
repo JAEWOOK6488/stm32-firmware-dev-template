@@ -23,6 +23,16 @@
 ## Firmware rules
 
 - `TODO(PROJECT)` 표시가 있는 항목을 실제 프로젝트 정보로 교체한다.
+- 새 STM32CubeIDE 프로젝트를 초기화하거나 기존 프로젝트를 이 구조에 편입할 때
+  CubeIDE 프로젝트 루트의 `Core/Inc/app_version.h`를 생성한다. 같은 역할의
+  버전 파일이 이미 있으면 중복 생성하지 않고 기존 파일을 사용한다.
+- `app_version.h`에는 Semantic Version의 Major, Minor, Patch, 문자열 버전,
+  릴리스 날짜 및 호환 PCB Revision을 정의한다.
+- `main.c` 등 진단 인터페이스에서 버전 정보가 필요하면 `app_version.h`를
+  포함해 사용한다. 버전 값을 여러 소스 파일에 중복 정의하지 않는다.
+- 릴리스할 때 `app_version.h`와 `CHANGELOG.md`를 함께 갱신한다.
+- `__DATE__`와 `__TIME__`은 빌드 시각이며 릴리스 날짜나 마지막 수정일로
+  사용하지 않는다. 마지막 수정 이력은 Git으로 확인한다.
 - STM32CubeMX 생성 영역 밖의 생성 코드를 직접 수정하지 않는다.
 - 사용자 코드는 지정된 USER CODE 영역 또는 별도 모듈에 작성한다.
 - HSI 변경 없이 핀, 주변장치, Active Level 또는 안전 상태를 변경하지 않는다.
@@ -56,6 +66,7 @@ Flash:     TODO(PROJECT)
 ## Definition of done
 
 - 펌웨어가 경고 없이 빌드된다.
+- 펌웨어 버전 변경 시 `app_version.h`와 `CHANGELOG.md`가 일치한다.
 - 변경과 관련된 검증 항목이 실행되거나 미실행 사유가 기록된다.
 - 핀 또는 주변장치 변경이 HSI와 `.ioc`에 함께 반영된다.
 - 통신 변경이 프로토콜 문서에 반영된다.
