@@ -4,20 +4,44 @@
 
 TODO: 제품의 목적, 사용자 및 주요 동작을 3~5문장으로 설명합니다.
 
-## 하드웨어 구성
+## 시스템 블록도
 
-```text
-Power Input
-    |
-Power Supply ---> STM32 ---> Output / Actuator
-                    ^
-                    |
-              Sensor Inputs
-                    |
-              External Interface
+블록도는 회로도의 모든 Net을 표현하지 않습니다. 전원 흐름, 주요 부품,
+제어 신호, 센서 피드백 및 외부 인터페이스를 한눈에 이해할 수 있는 수준으로
+표현합니다. 사용하지 않는 블록은 삭제하고 실제 부품명, 전압 및 인터페이스로
+교체합니다.
+
+```mermaid
+flowchart LR
+    VIN["전원 입력<br/>TODO V"] --> PROTECT["보호 회로<br/>Fuse / TVS / Reverse polarity"]
+    PROTECT --> REG5["5 V Regulator<br/>TODO Part"]
+    REG5 --> REG33["3.3 V Regulator<br/>TODO Part"]
+
+    REG33 --> MCU["STM32<br/>TODO Part"]
+    REG5 --> SENSOR["Sensors<br/>TODO Part"]
+    REG5 --> DRIVER["Output Driver<br/>TODO Part"]
+
+    INPUT["User / External Inputs"] -->|"GPIO / ADC"| MCU
+    SENSOR -->|"ADC / I2C / SPI"| MCU
+    COMM["External Communication<br/>CAN / UART / RS-485 / USB"] <-->|"Protocol"| MCU
+
+    MCU -->|"GPIO / PWM / SPI"| DRIVER
+    DRIVER --> LOAD["Load / Actuator"]
+    LOAD -->|"Feedback"| SENSOR
+
+    DEBUG["SWD / Debug UART"] <-->|"Debug"| MCU
 ```
 
-실제 회로에 맞게 위 다이어그램을 수정합니다.
+### 블록도 작성 기준
+
+- 전원 입력과 주요 전압 Rail을 표시합니다.
+- MCU, 전원 IC, 센서, Driver 및 통신 Transceiver의 부품명을 표시합니다.
+- 신호 방향과 인터페이스 종류를 화살표에 표시합니다.
+- 제어 출력에서 부하까지, 부하에서 센서 입력까지의 피드백 경로를 표시합니다.
+- 비상 정지나 하드웨어 차단 경로가 있으면 일반 제어 경로와 구분해 표시합니다.
+- 세부 MCU 핀, Net Name, 전기적 조건은 블록도에 반복하지 않고 `03_HSI.md`에 기록합니다.
+
+복잡한 제품은 전원 구조도와 제어·신호 구조도를 별도로 작성할 수 있습니다.
 
 | 구성 요소 | 부품 | 역할 | 인터페이스 |
 |---|---|---|---|
