@@ -8,6 +8,7 @@
 | MCU Package | TODO(PROJECT) |
 | PCB Revision | TODO(PROJECT) |
 | Schematic Revision | TODO(PROJECT) |
+| Schematic File | N/A 또는 `hardware/schematic/TODO` |
 | HSI Revision | 0.1 |
 
 ## 작성 규칙

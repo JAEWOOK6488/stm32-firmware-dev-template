@@ -61,5 +61,9 @@ VER-<영역>-<번호>   검증 항목       예: VER-ADC-001
 │   └── test-reports/
 ├── firmware/
 ├── hardware/
+│   ├── schematic/
+│   ├── pcb/
+│   ├── bom/
+│   └── release/
 └── test-evidence/
 ```
