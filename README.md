@@ -22,6 +22,7 @@
 | `docs/05_PROTOCOL.md` | 외부 통신 규격 정의 | 통신 기능 설계 시 |
 | `docs/06_VERIFICATION_PLAN.md` | 요구사항별 검증 방법과 합격 기준 정의 | 구현 전 |
 | `docs/07_TRACEABILITY.md` | 요구사항, 설계, 코드, 검증 결과 연결 | 개발 전 과정 |
+| `docs/08_DEVELOPMENT_FLASHING.md` | 개발 보드 Flash와 복구 절차 정의 | 보드 Bring-up 전 |
 | `docs/test-reports/` | 버전별 실제 검증 결과 기록 | 릴리스 검증 시 |
 
 통신 기능이 없는 프로젝트에서는 `05_PROTOCOL.md`를 `N/A`로 표시하거나
@@ -59,6 +60,7 @@ VER-<영역>-<번호>   검증 항목       예: VER-ADC-001
 │   ├── 05_PROTOCOL.md
 │   ├── 06_VERIFICATION_PLAN.md
 │   ├── 07_TRACEABILITY.md
+│   ├── 08_DEVELOPMENT_FLASHING.md
 │   └── test-reports/
 ├── firmware/
 ├── hardware/

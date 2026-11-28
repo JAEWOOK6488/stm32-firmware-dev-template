@@ -7,6 +7,7 @@
 3. `docs/04_FW_DESIGN.md`
 4. `docs/06_VERIFICATION_PLAN.md`
 5. `docs/07_TRACEABILITY.md`
+6. Flash 또는 Option Byte 작업 전 `docs/08_DEVELOPMENT_FLASHING.md`
 
 ## Source of truth
 
@@ -16,6 +17,7 @@
 - 펌웨어 모듈과 실행 구조: `docs/04_FW_DESIGN.md`
 - 통신 프레임: `docs/05_PROTOCOL.md`
 - 검증 방법과 합격 기준: `docs/06_VERIFICATION_PLAN.md`
+- 개발 Flash와 복구 절차: `docs/08_DEVELOPMENT_FLASHING.md`
 
 문서, 회로도, `.ioc` 및 코드가 충돌하면 임의로 하나를 선택하지 않는다.
 충돌 항목과 영향을 보고하고 기준을 확정한 후 수정한다.
@@ -33,6 +35,10 @@
 - 릴리스할 때 `app_version.h`와 `CHANGELOG.md`를 함께 갱신한다.
 - `__DATE__`와 `__TIME__`은 빌드 시각이며 릴리스 날짜나 마지막 수정일로
   사용하지 않는다. 마지막 수정 이력은 Git으로 확인한다.
+- 보드에 Flash하기 전에 대상 MCU, PCB Revision, Application 주소 및 Debugger를 확인한다.
+- Flash 후 Verify를 수행한다.
+- 실제 MCU의 Reference Manual과 프로젝트 정책을 확인하지 않고 Option Byte를 변경하지 않는다.
+- RDP Level 2 또는 복구 불가능한 보호 설정을 자동으로 적용하지 않는다.
 - STM32CubeMX 생성 영역 밖의 생성 코드를 직접 수정하지 않는다.
 - 사용자 코드는 지정된 USER CODE 영역 또는 별도 모듈에 작성한다.
 - HSI 변경 없이 핀, 주변장치, Active Level 또는 안전 상태를 변경하지 않는다.
