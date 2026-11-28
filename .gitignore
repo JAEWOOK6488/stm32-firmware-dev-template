@@ -1,0 +1,25 @@
+# Build output
+build/
+Debug/
+Release/
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.o
+*.d
+
+# IDE and local settings
+.vscode/
+.idea/
+*.launch
+*.local
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Test evidence generated locally
+test-evidence/*
+!test-evidence/.gitkeep
